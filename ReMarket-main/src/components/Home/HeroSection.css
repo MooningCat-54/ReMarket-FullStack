@@ -1,0 +1,597 @@
+.hero-fluid {
+  position: relative;
+  min-height: min(810px, calc(100vh - 72px));
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(4rem, 8vw, 7rem) 2rem 5.5rem;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 75% 47%, rgba(32, 91, 158, 0.13), transparent 36rem),
+    linear-gradient(180deg, #0d1117 0%, #0c121b 100%);
+}
+
+.hero-fluid__grid {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1240px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  margin: 0 auto;
+}
+
+.hero-fluid__content {
+  max-width: 610px;
+}
+
+.hero-fluid__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.4rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgba(88, 166, 255, 0.2);
+  border-radius: 100px;
+  background: rgba(88, 166, 255, 0.07);
+  color: #a9d0ff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.hero-fluid__eyebrow > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #65d68a;
+  box-shadow: 0 0 12px rgba(101, 214, 138, 0.6);
+}
+
+.hero-fluid__title {
+  max-width: 680px;
+  margin-bottom: 1.25rem;
+  color: #f5f8fc;
+  font-size: clamp(3.2rem, 6.1vw, 5.4rem);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 0.99;
+}
+
+.hero-fluid__title span {
+  background: linear-gradient(100deg, #b9dcff 3%, #58a6ff 50%, #9a8cff 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-fluid__subtitle {
+  max-width: 520px;
+  margin-bottom: 1.9rem;
+  color: #9aa8b8;
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.75;
+}
+
+.hero-fluid__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.hero-fluid__btn-primary,
+.hero-fluid__btn-secondary {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1.15rem;
+  border-radius: 9px;
+  font-size: 0.9rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-fluid__btn-primary {
+  border: 1px solid #78b9ff;
+  background: linear-gradient(135deg, #80c1ff, #58a6ff);
+  box-shadow: 0 8px 28px rgba(50, 130, 220, 0.24);
+  color: #071321;
+}
+
+.hero-fluid__btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(50, 130, 220, 0.36);
+}
+
+.hero-fluid__btn-primary span {
+  font-size: 1.15rem;
+}
+
+.hero-fluid__btn-secondary {
+  border: 1px solid rgba(139, 148, 158, 0.3);
+  background: rgba(255, 255, 255, 0.025);
+  color: #d7e0eb;
+}
+
+.hero-fluid__btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 148, 158, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hero-fluid__proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.2rem;
+  margin-top: 2rem;
+  color: #9aa8b8;
+  font-size: 0.76rem;
+}
+
+.hero-fluid__proof span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero-fluid__proof i {
+  color: #6ed99a;
+  font-size: 0.85rem;
+  font-style: normal;
+}
+
+.hero-fluid__visual {
+  position: relative;
+  min-height: 540px;
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+}
+
+.hero-fluid__glow {
+  position: absolute;
+  z-index: -1;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.hero-fluid__glow--primary {
+  top: 17%;
+  right: 7%;
+  background: rgba(27, 119, 220, 0.14);
+}
+
+.hero-fluid__glow--secondary {
+  bottom: -16rem;
+  left: 18%;
+  background: rgba(116, 77, 220, 0.1);
+}
+
+.hero-fluid__orbit {
+  position: absolute;
+  aspect-ratio: 1;
+  border: 1px solid rgba(102, 166, 240, 0.09);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-fluid__orbit--outer {
+  width: min(530px, 100%);
+}
+
+.hero-fluid__orbit--inner {
+  width: min(430px, 84%);
+  border-color: rgba(102, 166, 240, 0.07);
+}
+
+.auction-preview {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 440px);
+  overflow: hidden;
+  border: 1px solid rgba(133, 171, 218, 0.22);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(62, 129, 210, 0.13), transparent 50%),
+    linear-gradient(145deg, rgba(20, 29, 42, 0.97), rgba(13, 18, 27, 0.98));
+  box-shadow:
+    0 0 0 1px rgba(88, 166, 255, 0.06),
+    0 25px 80px rgba(0, 0, 0, 0.48),
+    0 0 55px rgba(50, 130, 220, 0.1);
+  transform: rotateY(-5deg) rotateX(2deg);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.auction-preview:hover {
+  transform: rotateY(0) rotateX(0) translateY(-3px);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.48), 0 0 70px rgba(50, 130, 220, 0.18);
+}
+
+.auction-preview__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid rgba(139, 148, 158, 0.13);
+}
+
+.auction-preview__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.auction-preview__icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(88, 166, 255, 0.25);
+  border-radius: 10px;
+  background: rgba(88, 166, 255, 0.1);
+  color: #8bc4ff;
+  font-size: 1.25rem;
+}
+
+.auction-preview__heading strong,
+.auction-preview__heading small {
+  display: block;
+}
+
+.auction-preview__heading strong {
+  color: #f5f8fc;
+  font-size: 0.85rem;
+}
+
+.auction-preview__heading small {
+  margin-top: 0.1rem;
+  color: #8c9aaa;
+  font-size: 0.67rem;
+}
+
+.auction-preview__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.5rem;
+  border: 1px solid rgba(179, 146, 255, 0.25);
+  border-radius: 100px;
+  background: rgba(151, 111, 240, 0.1);
+  color: #c4aaff;
+  font-size: 0.59rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.auction-preview__badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b392ff;
+  box-shadow: 0 0 9px rgba(179, 146, 255, 0.8);
+}
+
+.auction-preview__product {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1rem 1.1rem 0;
+  padding: 0.8rem;
+  border: 1px solid rgba(139, 148, 158, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.auction-preview__product-icon {
+  width: 50px;
+  height: 50px;
+  flex: 0 0 50px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(88, 166, 255, 0.22);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(88, 166, 255, 0.14), rgba(151, 111, 240, 0.12));
+  color: #9ccfff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.auction-preview__product-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.auction-preview__product-info span,
+.auction-preview__product-info strong {
+  display: block;
+}
+
+.auction-preview__product-info span {
+  margin-bottom: 0.2rem;
+  color: #8c9aaa;
+  font-size: 0.65rem;
+}
+
+.auction-preview__product-info strong {
+  color: #e8eef6;
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.auction-preview__arrow {
+  color: #8293a8;
+}
+
+.auction-preview__price {
+  position: relative;
+  padding: 1.1rem 1.25rem 0;
+}
+
+.auction-preview__price > span {
+  display: block;
+  color: #92a0b0;
+  font-size: 0.68rem;
+}
+
+.auction-preview__price > strong {
+  display: block;
+  margin-top: 0.2rem;
+  color: #f4f8fc;
+  font-size: 1.35rem;
+  letter-spacing: -0.035em;
+}
+
+.auction-preview__price > strong i {
+  color: #bd9cff;
+  font-size: 0.8rem;
+  font-style: normal;
+}
+
+.auction-preview__sparkline {
+  height: 64px;
+  margin-top: 0.35rem;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 96%, transparent);
+}
+
+.auction-preview__sparkline svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.auction-preview__sparkline-area {
+  fill: url(#auctionPreviewGlow);
+}
+
+.auction-preview__sparkline-line {
+  fill: none;
+  stroke: #77baff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px rgba(88, 166, 255, 0.6));
+}
+
+.auction-preview__offers {
+  margin: 0.1rem 1.1rem 0;
+  padding: 0.8rem;
+  border: 1px solid rgba(139, 148, 158, 0.12);
+  border-radius: 12px;
+  background: rgba(8, 12, 19, 0.38);
+}
+
+.auction-preview__offers-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.55rem;
+  color: #8c9aaa;
+  font-size: 0.64rem;
+}
+
+.auction-preview__offers-heading span:last-child {
+  color: #b392ff;
+}
+
+.auction-preview__offer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.45rem;
+  border-radius: 8px;
+}
+
+.auction-preview__offer--highlight {
+  background: linear-gradient(90deg, rgba(88, 166, 255, 0.07), rgba(151, 111, 240, 0.07));
+}
+
+.auction-preview__avatar {
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.67rem;
+  font-weight: 800;
+}
+
+.auction-preview__avatar--blue {
+  background: rgba(88, 166, 255, 0.16);
+  color: #9ccfff;
+}
+
+.auction-preview__avatar--purple {
+  background: rgba(179, 146, 255, 0.16);
+  color: #c4aaff;
+}
+
+.auction-preview__offer-name {
+  min-width: 0;
+  flex: 1;
+}
+
+.auction-preview__offer-name strong,
+.auction-preview__offer-name small {
+  display: block;
+}
+
+.auction-preview__offer-name strong {
+  color: #e1e8f0;
+  font-size: 0.7rem;
+}
+
+.auction-preview__offer-name small {
+  color: #8391a1;
+  font-size: 0.62rem;
+}
+
+.auction-preview__offer-status {
+  padding: 0.25rem 0.4rem;
+  border: 1px solid rgba(88, 166, 255, 0.18);
+  border-radius: 100px;
+  color: #9ccfff;
+  font-size: 0.59rem;
+}
+
+.auction-preview__offer-check {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(110, 217, 154, 0.14);
+  color: #6ed99a;
+  font-size: 0.7rem;
+}
+
+.auction-preview__disclaimer {
+  padding: 0.7rem 1.1rem 0.85rem;
+  color: #778697;
+  font-size: 0.61rem;
+  text-align: center;
+}
+
+.hero-fluid__scroll {
+  position: absolute;
+  bottom: 1.3rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #7f8c9b;
+  font-size: 0.67rem;
+  text-decoration: none;
+  transform: translateX(-50%);
+}
+
+.hero-fluid__scroll span {
+  width: 14px;
+  height: 21px;
+  display: block;
+  border: 1px solid rgba(139, 148, 158, 0.45);
+  border-radius: 9px;
+}
+
+.hero-fluid__scroll span::after {
+  width: 2px;
+  height: 5px;
+  display: block;
+  margin: 4px auto;
+  border-radius: 2px;
+  background: #9aa8b8;
+  content: "";
+}
+
+@media (max-width: 900px) {
+  .hero-fluid {
+    min-height: auto;
+    padding-block: 5rem 4.5rem;
+  }
+
+  .hero-fluid__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .hero-fluid__content {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .hero-fluid__subtitle {
+    margin-inline: auto;
+  }
+
+  .hero-fluid__actions,
+  .hero-fluid__proof {
+    justify-content: center;
+  }
+
+  .hero-fluid__visual {
+    min-height: 490px;
+  }
+
+  .hero-fluid__scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-fluid {
+    padding: 3.5rem 1rem 3rem;
+  }
+
+  .hero-fluid__title {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+  }
+
+  .hero-fluid__eyebrow {
+    font-size: 0.66rem;
+  }
+
+  .hero-fluid__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero-fluid__btn-primary,
+  .hero-fluid__btn-secondary {
+    width: 100%;
+  }
+
+  .hero-fluid__proof {
+    gap: 0.6rem 0.9rem;
+    font-size: 0.68rem;
+  }
+
+  .hero-fluid__visual {
+    min-height: 450px;
+  }
+
+  .hero-fluid__orbit--outer {
+    width: 105%;
+  }
+
+  .auction-preview {
+    transform: none;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auction-preview,
+  .hero-fluid__btn-primary,
+  .hero-fluid__btn-secondary {
+    transition: none;
+  }
+}

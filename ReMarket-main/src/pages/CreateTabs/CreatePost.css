@@ -1,0 +1,385 @@
+.create-post {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem) 1.25rem;
+}
+
+.create-post__header {
+  margin-bottom: 1.75rem;
+}
+
+.create-post__eyebrow {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  color: var(--color-success);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.create-post__title {
+  margin-bottom: 0.4rem;
+  color: #ffffff;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.create-post__desc {
+  max-width: 580px;
+  color: var(--color-text-muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.create-post__form-container {
+  overflow: hidden;
+  padding: 0;
+  border-color: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 100% 0, rgba(88, 166, 255, 0.055), transparent 22rem),
+    var(--color-surface);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+.create-post__tabs {
+  padding: 1.25rem 1.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.create-post__tabs .profile-tabs {
+  gap: 1.5rem;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.create-post__tabs .profile-tabs__btn {
+  padding: 0.75rem 0;
+  font-size: 0.9rem;
+}
+
+.create-post__tabs .profile-tabs__btn--active {
+  color: #ffffff;
+  border-bottom-color: var(--color-success);
+}
+
+.create-post__error {
+  margin: 1.25rem 1.75rem 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(248, 81, 73, 0.32);
+  border-radius: var(--radius-md);
+  background: rgba(248, 81, 73, 0.08);
+  color: #ff7b72;
+  font-size: 0.86rem;
+}
+
+.create-post__loading {
+  padding: 2rem 1.75rem;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.create-post__form {
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.create-post__section {
+  padding: 1.25rem 0;
+}
+
+.create-post__section + .create-post__section {
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.create-post__section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.create-post__section-number {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  border: 1px solid rgba(88, 166, 255, 0.24);
+  border-radius: 50%;
+  background: rgba(88, 166, 255, 0.08);
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.create-post__section-heading h2 {
+  margin-bottom: 0.2rem;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.create-post__section-heading p {
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.create-post__field {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin-bottom: 1.15rem;
+}
+
+.create-post__field--compact {
+  max-width: 360px;
+}
+
+.create-post__label {
+  color: var(--color-text);
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+
+.create-post__field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.create-post__hint {
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.purchase-request-form__notice {
+  margin-bottom: 1.2rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(88, 166, 255, 0.24);
+  border-radius: var(--radius-md);
+  background: rgba(88, 166, 255, 0.08);
+  color: var(--color-primary);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.purchase-request-form__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+  color: var(--color-text);
+  font-size: 0.85rem;
+}
+
+.purchase-request-form__checkbox input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-primary);
+}
+
+.create-post__file {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0.65rem 0.8rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: rgba(1, 4, 9, 0.28);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.create-post__file input {
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  opacity: 0;
+}
+
+.create-post__file:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.12);
+}
+
+.create-post__photo-preview {
+  width: 100%;
+  max-height: 280px;
+  display: block;
+  margin-top: 0.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.create-post__manual-model-toggle,
+.create-post__manual-model-submit {
+  width: fit-content;
+  min-height: 38px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.create-post__manual-model-toggle {
+  padding: 0.5rem 0.75rem;
+}
+
+.create-post__manual-model {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: rgba(1, 4, 9, 0.24);
+}
+
+.create-post__manual-model-submit {
+  padding: 0.55rem 0.8rem;
+  border-color: rgba(88, 166, 255, 0.32);
+  background: rgba(88, 166, 255, 0.08);
+  font-weight: 700;
+}
+
+.create-post__manual-model-submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.create-post__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.create-post__footer-info {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+}
+
+.create-post__footer-note {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.create-post__cancel {
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.create-post__cancel:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.create-post__submit {
+  min-width: 210px;
+}
+
+.create-post__submit.btn-glow-success {
+  background: var(--color-success-bg);
+}
+
+.create-post__submit.btn-glow-success:hover {
+  background: var(--color-success-hover);
+}
+
+html[data-theme="light"] .create-post__title,
+html[data-theme="light"] .create-post__section-heading h2,
+html[data-theme="light"] .create-post__tabs .profile-tabs__btn--active {
+  color: var(--color-text);
+}
+
+html[data-theme="light"] .create-post__form-container {
+  border-color: var(--color-border);
+  background:
+    radial-gradient(circle at 100% 0, rgba(23, 105, 194, 0.06), transparent 22rem),
+    var(--color-surface);
+  box-shadow: 0 18px 42px rgba(34, 52, 73, 0.09);
+}
+
+html[data-theme="light"] .create-post__tabs {
+  background: rgba(38, 55, 74, 0.025);
+}
+
+html[data-theme="light"] .create-post__form-container input,
+html[data-theme="light"] .create-post__form-container textarea,
+html[data-theme="light"] .create-post__form-container select {
+  background-color: var(--color-bg);
+}
+
+html[data-theme="light"] .create-post__file,
+html[data-theme="light"] .create-post__manual-model {
+  background: var(--color-bg);
+}
+
+html[data-theme="light"] .create-post__section-number {
+  border-color: rgba(23, 105, 194, 0.2);
+  background: rgba(23, 105, 194, 0.08);
+}
+
+html[data-theme="light"] .create-post__error {
+  border-color: rgba(180, 35, 24, 0.24);
+  background: rgba(180, 35, 24, 0.06);
+  color: #b42318;
+}
+
+@media (max-width: 650px) {
+  .create-post {
+    padding: 2rem 0.75rem;
+  }
+
+  .create-post__tabs {
+    padding-inline: 1rem;
+  }
+
+  .create-post__tabs .profile-tabs {
+    gap: 1rem;
+  }
+
+  .create-post__tabs .profile-tabs__btn {
+    font-size: 0.78rem;
+  }
+
+  .create-post__form {
+    padding: 1rem;
+  }
+
+  .create-post__field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .create-post__footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .create-post__footer-info {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .create-post__submit {
+    width: 100%;
+  }
+}

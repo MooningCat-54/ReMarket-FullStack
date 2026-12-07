@@ -1,0 +1,135 @@
+.auction-stream__form,
+.auction-stream__notice {
+  margin: 0 1rem 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: rgba(22, 27, 34, 0.76);
+}
+
+.auction-stream__form-heading {
+  margin-bottom: 0.85rem;
+}
+
+.auction-stream__form-heading h3 {
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.auction-stream__form-price,
+.auction-stream__form-message {
+  margin-bottom: 0.85rem;
+}
+
+.auction-stream__form-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--color-text);
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.auction-stream__form-label span {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.auction-stream__form-input {
+  position: relative;
+}
+
+.auction-stream__form-input input {
+  padding-right: 2.5rem;
+}
+
+.auction-stream__form-input > span {
+  position: absolute;
+  top: 50%;
+  right: 0.85rem;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.auction-stream__form-hint {
+  margin-top: 0.35rem;
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+}
+
+.auction-stream__form-textarea {
+  min-height: 74px;
+  resize: vertical;
+}
+
+.auction-stream__form-counter {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--color-text-muted);
+  font-size: 0.65rem;
+  text-align: right;
+}
+
+.auction-stream__form-error {
+  margin-bottom: 0.75rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(248, 81, 73, 0.3);
+  border-radius: var(--radius-sm);
+  background: rgba(248, 81, 73, 0.08);
+  color: #ff7b72;
+  font-size: 0.75rem;
+}
+
+.auction-stream__submit {
+  width: 100%;
+}
+
+.auction-stream__notice strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--color-text);
+  font-size: 0.82rem;
+}
+
+.auction-stream__notice p {
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+}
+
+.auction-stream__login {
+  display: inline-flex;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auction-stream__login:hover {
+  text-decoration: underline;
+}
+
+html[data-theme="light"] .auction-stream__form,
+html[data-theme="light"] .auction-stream__notice {
+  border-color: var(--color-border);
+  background: #e2e9f1;
+}
+
+html[data-theme="light"] .auction-stream__form-heading h3 {
+  color: var(--color-text);
+}
+
+html[data-theme="light"] .auction-stream__form-error {
+  border-color: rgba(180, 35, 24, 0.22);
+  background: rgba(180, 35, 24, 0.06);
+  color: #b42318;
+}
+
+@media (max-width: 560px) {
+  .auction-stream__form,
+  .auction-stream__notice {
+    margin-inline: 0.75rem;
+  }
+}

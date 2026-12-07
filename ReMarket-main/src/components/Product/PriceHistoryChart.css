@@ -1,0 +1,142 @@
+.price-history {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.price-history__header,
+.price-history__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.price-history__header span,
+.price-history__footer span,
+.price-history__change span {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+}
+
+.price-history__header h2 {
+  margin-top: 0.2rem;
+  color: #ffffff;
+  font-size: 1.05rem;
+}
+
+.price-history__change {
+  color: var(--color-success);
+  text-align: right;
+}
+
+.price-history__change strong {
+  font-size: 1.15rem;
+}
+
+.price-history__change--down {
+  color: #ff7b72;
+}
+
+.price-history__chart {
+  margin: 1rem 0;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: rgba(1, 4, 9, 0.28);
+}
+
+.price-history__chart svg {
+  width: 100%;
+  height: 220px;
+  display: block;
+  overflow: visible;
+}
+
+.price-history__chart svg line {
+  stroke: rgba(139, 148, 158, 0.14);
+  stroke-width: 1;
+}
+
+.price-history__area {
+  fill: rgba(88, 166, 255, 0.1);
+}
+
+.price-history__line {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.price-history__point {
+  fill: #ffffff;
+  stroke: var(--color-primary);
+  stroke-width: 3;
+}
+
+.price-history__footer {
+  justify-content: flex-start;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.85rem;
+}
+
+.price-history__footer div {
+  min-width: 120px;
+}
+
+.price-history__footer strong {
+  display: block;
+  margin-top: 0.2rem;
+  color: #ffffff;
+  font-size: 0.88rem;
+}
+
+.price-history__state {
+  margin: 1rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.price-history__state--error {
+  color: #ff7b72;
+}
+
+html[data-theme="light"] .price-history__header h2,
+html[data-theme="light"] .price-history__footer strong {
+  color: var(--color-text);
+}
+
+html[data-theme="light"] .price-history__chart {
+  background: #e2e9f1;
+}
+
+html[data-theme="light"] .price-history__chart svg line {
+  stroke: rgba(88, 107, 128, 0.22);
+}
+
+html[data-theme="light"] .price-history__point {
+  fill: #f7f9fc;
+}
+
+html[data-theme="light"] .price-history__change--down,
+html[data-theme="light"] .price-history__state--error {
+  color: #b42318;
+}
+
+@media (max-width: 600px) {
+  .price-history__header,
+  .price-history__footer {
+    align-items: flex-start;
+  }
+
+  .price-history__footer {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

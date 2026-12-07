@@ -1,0 +1,364 @@
+.glass-demand-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, rgba(22, 27, 34, 0.96), rgba(13, 17, 23, 0.96));
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-demand-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(88, 166, 255, 0.45);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+}
+
+.glass-demand-card__top-accent {
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary), rgba(88, 166, 255, 0.08) 75%);
+}
+
+.glass-demand-card__layout {
+  display: grid;
+  grid-template-columns: minmax(150px, 190px) minmax(0, 1fr) minmax(175px, 205px);
+  align-items: stretch;
+  gap: 1.25rem;
+  padding: 1.25rem;
+}
+
+.glass-demand-card__image-area {
+  position: relative;
+  min-width: 0;
+  min-height: 170px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.glass-demand-card__image-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 170px;
+  border-radius: inherit;
+}
+
+.glass-demand-card__image-link:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+.glass-demand-card__image {
+  width: 100%;
+  height: 100%;
+  min-height: 170px;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.glass-demand-card__image-fallback {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 170px;
+  display: grid;
+  place-content: center;
+  gap: 0.25rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(88, 166, 255, 0.12), transparent 7rem),
+    var(--color-surface-hover);
+}
+
+.glass-demand-card__image-fallback span {
+  color: var(--color-primary);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.glass-demand-card__image-fallback small {
+  font-size: 0.68rem;
+}
+
+.glass-demand-card:hover .glass-demand-card__image {
+  transform: scale(1.035);
+}
+
+.glass-demand-card__condition {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  max-width: calc(100% - 1.1rem);
+  overflow: hidden;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 100px;
+  background: rgba(13, 17, 23, 0.88);
+  color: #ffffff;
+  font-size: 0.66rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+}
+
+.glass-demand-card__condition--new {
+  border-color: rgba(63, 185, 80, 0.45);
+  background: rgba(35, 91, 48, 0.94);
+}
+
+.glass-demand-card__condition--used_good,
+.glass-demand-card__condition--used_fair {
+  border-color: rgba(210, 153, 34, 0.45);
+  background: rgba(91, 67, 25, 0.94);
+}
+
+.glass-demand-card__main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.glass-demand-card__tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.glass-demand-card .tag--blue {
+  background: rgba(88, 166, 255, 0.1);
+  color: var(--color-primary);
+  border: 1px solid rgba(88, 166, 255, 0.2);
+}
+
+.glass-demand-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-success);
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.glass-demand-card__status span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.glass-demand-card__title {
+  overflow-wrap: anywhere;
+  margin-bottom: 0.45rem;
+  color: #ffffff;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.glass-demand-card__specs {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.glass-demand-card__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.glass-demand-card__highlights li {
+  display: inline-flex;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: rgba(1, 4, 9, 0.35);
+  font-size: 0.68rem;
+}
+
+.glass-demand-card__highlights li span {
+  color: var(--color-text-muted);
+}
+
+.glass-demand-card__highlights li strong {
+  overflow: hidden;
+  color: var(--color-text);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glass-demand-card__action-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.1rem;
+  min-width: 0;
+  padding-left: 1.15rem;
+  border-left: 1px solid var(--color-border);
+}
+
+.glass-demand-card__budget-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.glass-demand-card__budget-label {
+  color: var(--color-text-muted);
+  font-size: 0.67rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.glass-demand-card__budget-amount {
+  color: #ffffff;
+  font-size: 1.55rem;
+  font-weight: 750;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.glass-demand-card__budget-amount small {
+  color: var(--color-success);
+  font-size: 0.95rem;
+}
+
+.glass-demand-card__stock {
+  margin-top: 0.2rem;
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+}
+
+.glass-demand-card__actions {
+  width: 100%;
+  display: grid;
+  justify-items: stretch;
+  gap: 0.55rem;
+  text-align: center;
+}
+
+.glass-demand-card__detail-link,
+.glass-demand-card__bid-link {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-demand-card__detail-link:hover {
+  border-color: var(--color-primary);
+  background: rgba(88, 166, 255, 0.08);
+}
+
+.glass-demand-card__bid-link {
+  border-color: var(--color-success-bg);
+  background: var(--color-success-bg);
+  color: #ffffff;
+}
+
+.glass-demand-card__bid-link:hover {
+  border-color: var(--color-success-hover);
+  background: var(--color-success-hover);
+}
+
+@media (max-width: 1000px) {
+  .glass-demand-card__layout {
+    grid-template-columns: minmax(130px, 170px) minmax(0, 1fr);
+  }
+
+  .glass-demand-card__action-area {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.7fr);
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--color-border);
+    border-left: 0;
+  }
+
+  .glass-demand-card__budget-info {
+    align-items: flex-start;
+  }
+
+  .glass-demand-card__actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .glass-demand-card__layout {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 0.85rem;
+    padding: 0.85rem;
+  }
+
+  .glass-demand-card__image-area,
+  .glass-demand-card__image {
+    min-height: 92px;
+    height: 92px;
+  }
+
+  .glass-demand-card__title {
+    font-size: 0.9rem;
+  }
+
+  .glass-demand-card__specs {
+    -webkit-line-clamp: 2;
+    font-size: 0.75rem;
+  }
+
+  .glass-demand-card__tags {
+    gap: 0.3rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .glass-demand-card__tags .tag {
+    padding: 0.15rem 0.4rem;
+    font-size: 0.62rem;
+  }
+
+  .glass-demand-card__highlights {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .glass-demand-card__action-area {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .glass-demand-card__budget-amount {
+    font-size: 1.35rem;
+  }
+
+  .glass-demand-card__actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}

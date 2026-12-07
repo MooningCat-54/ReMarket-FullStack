@@ -1,0 +1,215 @@
+.bid-card {
+  margin-bottom: 0.6rem;
+  padding: 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: rgba(22, 27, 34, 0.68);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.bid-card:hover {
+  border-color: #46515e;
+}
+
+.bid-card--highest {
+  border-color: rgba(63, 185, 80, 0.38);
+  background: linear-gradient(110deg, rgba(63, 185, 80, 0.075), rgba(22, 27, 34, 0.7));
+}
+
+.bid-card--accepted {
+  border-color: rgba(63, 185, 80, 0.5);
+  background: linear-gradient(110deg, rgba(63, 185, 80, 0.12), rgba(22, 27, 34, 0.72));
+}
+
+.bid-card--not-selected {
+  opacity: 0.65;
+}
+
+.bid-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.bid-card__user-info {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.bid-card__identity {
+  min-width: 0;
+}
+
+.bid-card__name {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bid-card__name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bid-card__name a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.bid-card__time {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--color-text-muted);
+  font-size: 0.63rem;
+}
+
+.bid-card__highest-label {
+  flex: none;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid rgba(63, 185, 80, 0.24);
+  border-radius: 100px;
+  color: var(--color-success);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.bid-card__accepted-label,
+.bid-card__not-selected-label {
+  flex: none;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid rgba(63, 185, 80, 0.3);
+  border-radius: 100px;
+  color: var(--color-success);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.bid-card__not-selected-label {
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.bid-card__price {
+  color: #ffffff;
+  font-size: 1.15rem;
+  letter-spacing: -0.025em;
+}
+
+.bid-card__price span {
+  color: var(--color-success);
+  font-size: 0.8rem;
+}
+
+.bid-card__message {
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.65rem;
+  border-left: 2px solid rgba(88, 166, 255, 0.5);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: rgba(88, 166, 255, 0.05);
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.bid-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.7rem;
+}
+
+.bid-card__confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.bid-card__confirm > span {
+  margin-right: 0.2rem;
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+}
+
+.bid-card__accept-button,
+.bid-card__cancel-button {
+  min-height: 32px;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--color-success-bg);
+  border-radius: var(--radius-sm);
+  background: var(--color-success-bg);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bid-card__accept-button:hover:not(:disabled) {
+  border-color: var(--color-success-hover);
+  background: var(--color-success-hover);
+}
+
+.bid-card__cancel-button {
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.bid-card__cancel-button:hover:not(:disabled) {
+  color: var(--color-text);
+}
+
+.bid-card__accept-button:disabled,
+.bid-card__cancel-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+html[data-theme="light"] .bid-card {
+  border-color: var(--color-border);
+  background: #e2e9f1;
+}
+
+html[data-theme="light"] .bid-card:hover {
+  border-color: #9eafc2;
+}
+
+html[data-theme="light"] .bid-card--highest {
+  border-color: rgba(35, 128, 62, 0.3);
+  background: linear-gradient(110deg, rgba(35, 128, 62, 0.07), #e2e9f1);
+}
+
+html[data-theme="light"] .bid-card--accepted {
+  border-color: rgba(35, 128, 62, 0.38);
+  background: linear-gradient(110deg, rgba(35, 128, 62, 0.1), #e2e9f1);
+}
+
+html[data-theme="light"] .bid-card__price {
+  color: var(--color-text);
+}
+
+html[data-theme="light"] .bid-card__message {
+  border-left-color: rgba(23, 105, 194, 0.45);
+  background: rgba(23, 105, 194, 0.06);
+}
+
+html[data-theme="light"] .bid-card__confirm > span {
+  color: var(--color-text);
+}
+
+html[data-theme="light"] .bid-card__cancel-button {
+  color: var(--color-text-muted);
+}
+
+html[data-theme="light"] .bid-card__cancel-button:hover:not(:disabled) {
+  color: var(--color-text);
+}
