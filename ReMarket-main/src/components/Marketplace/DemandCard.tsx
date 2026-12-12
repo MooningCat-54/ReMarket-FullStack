@@ -2,14 +2,14 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./DemandCard.css";
 
-import type { Product } from "../../services/api";
 import { getCategoryLabel } from "../../data/categories";
-import { parseListingContent } from "../../data/listingContent";
 import {
     CONDITION_UNSPECIFIED_LABEL,
     getProductCondition,
     getProductConditionLabel,
 } from "../../data/listingCondition";
+import { parseListingContent } from "../../data/listingContent";
+import type { Product } from "../../services/api";
 
 interface DemandCardProps {
     product: Product;
@@ -58,8 +58,12 @@ export const DemandCard: React.FC<DemandCardProps> = ({ product }) => {
                         <span className="tag tag--blue">{getCategoryLabel(product.category)}</span>
                         <span className="glass-demand-card__status"><span></span> Aktif ilan</span>
                     </div>
-      
+                    <Link
+                        to={`/product/${product.id}`}
+                        aria-label={`${product.title} ilanını görüntüle`}
+                    >
                     <h3 className="glass-demand-card__title">{product.title}</h3>
+                    </Link>
                     <p className="glass-demand-card__specs">
                         {listingContent.description || 'Satıcı henüz açıklama eklememiş.'}
                     </p>

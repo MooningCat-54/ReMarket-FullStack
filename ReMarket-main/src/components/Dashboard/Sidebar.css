@@ -32,7 +32,7 @@
 .dash-sidebar__name {
   overflow: hidden;
   margin-bottom: 0.2rem;
-  color: #ffffff;
+  color: var(--sidebar-strong, #ffffff);
   font-size: 0.95rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -90,13 +90,13 @@
 
 .dash-sidebar__nav-item:hover,
 .dash-sidebar__nav-item:focus-visible {
-  background: rgba(177, 186, 196, 0.1);
-  color: #ffffff;
+  background: var(--sidebar-hover-bg, rgba(177, 186, 196, 0.1));
+  color: var(--sidebar-strong, #ffffff);
 }
 
 .dash-sidebar__nav-item--active {
-  background: rgba(177, 186, 196, 0.12);
-  color: #ffffff;
+  background: var(--sidebar-active-bg, rgba(177, 186, 196, 0.12));
+  color: var(--sidebar-strong, #ffffff);
 }
 
 .dash-sidebar__nav-item:focus-visible {
@@ -133,8 +133,33 @@
 
 .dash-sidebar__nav-simple a:hover,
 .dash-sidebar__nav-simple a:focus-visible {
-  background: rgba(177, 186, 196, 0.1);
+  background: var(--sidebar-hover-bg, rgba(177, 186, 196, 0.1));
   color: var(--color-primary);
+}
+
+/* Açık tema */
+html[data-theme="light"] .dash-sidebar {
+  --sidebar-strong: var(--color-text);
+  --sidebar-hover-bg: rgba(38, 55, 74, 0.07);
+  --sidebar-active-bg: rgba(23, 105, 194, 0.12);
+}
+
+html[data-theme="light"] .dash-sidebar__nav-item--active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+html[data-theme="light"] .dash-sidebar__type {
+  background: rgba(38, 55, 74, 0.08);
+}
+
+html[data-theme="light"] .dash-sidebar__item-count {
+  background: rgba(38, 55, 74, 0.1);
+}
+
+html[data-theme="light"][data-contrast="high"] .dash-sidebar__nav-item--active {
+  color: var(--color-text);
+  outline: 2px solid var(--color-border);
 }
 
 @media (max-width: 960px) {

@@ -1,3 +1,47 @@
+/* Admin'e özel renk token'ları — varsayılan değerler mevcut koyu temayla aynı */
+:root {
+  --admin-heading: #ffffff;
+  --admin-warning: #d29922;
+  --admin-warning-rgb: 210, 153, 34;
+  --admin-danger: #ff7b72;
+  --admin-danger-rgb: 248, 81, 73;
+  --admin-success-rgb: 63, 185, 80;
+  --admin-primary-rgb: 88, 166, 255;
+  --admin-content-bg: rgba(1, 4, 9, 0.58);
+  --admin-input-bg: #0d1117;
+  --admin-th-bg: rgba(22, 27, 34, 0.68);
+  --admin-row-border: rgba(48, 54, 61, 0.65);
+  --admin-report-bg: rgba(22, 27, 34, 0.52);
+  --admin-hover-bg: rgba(255, 255, 255, 0.05);
+}
+
+html[data-theme="light"] {
+  --admin-heading: #1d2b3b;
+  --admin-warning: #7a4f00;
+  --admin-warning-rgb: 122, 79, 0;
+  --admin-danger: #b42318;
+  --admin-danger-rgb: 180, 35, 24;
+  --admin-success-rgb: 35, 128, 62;
+  --admin-primary-rgb: 23, 105, 194;
+  --admin-content-bg: rgba(244, 247, 251, 0.7);
+  --admin-input-bg: #f1f5f9;
+  --admin-th-bg: rgba(195, 207, 221, 0.4);
+  --admin-row-border: rgba(195, 207, 221, 0.9);
+  --admin-report-bg: rgba(220, 229, 239, 0.6);
+  --admin-hover-bg: rgba(38, 52, 69, 0.07);
+}
+
+html[data-theme="light"][data-contrast="high"] {
+  --admin-heading: #000000;
+  --admin-warning: #6b4200;
+  --admin-danger: #a01010;
+  --admin-content-bg: #ffffff;
+  --admin-input-bg: #ffffff;
+  --admin-th-bg: #eeeeee;
+  --admin-row-border: #000000;
+  --admin-report-bg: #ffffff;
+}
+
 .admin-page {
   width: min(1440px, 100%);
   min-height: calc(100vh - 150px);
@@ -29,7 +73,7 @@
 
 .admin-header h1 {
   margin-bottom: 0.3rem;
-  color: #ffffff;
+  color: var(--admin-heading);
   font-size: clamp(1.7rem, 4vw, 2.3rem);
   letter-spacing: -0.045em;
 }
@@ -126,8 +170,8 @@
 }
 
 .admin-sidebar__link--active {
-  border-color: rgba(88, 166, 255, 0.15);
-  background: rgba(88, 166, 255, 0.08);
+  border-color: rgba(var(--admin-primary-rgb), 0.15);
+  background: rgba(var(--admin-primary-rgb), 0.08);
   color: var(--color-primary);
 }
 
@@ -135,8 +179,8 @@
   min-width: 20px;
   padding: 0.1rem 0.35rem;
   border-radius: 100px;
-  background: rgba(210, 153, 34, 0.15);
-  color: #d29922;
+  background: rgba(var(--admin-warning-rgb), 0.15);
+  color: var(--admin-warning);
   font-size: 0.63rem;
   text-align: center;
 }
@@ -148,7 +192,7 @@
   padding: clamp(1rem, 2.5vw, 1.5rem);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: rgba(1, 4, 9, 0.58);
+  background: var(--admin-content-bg);
 }
 
 .admin-section-heading {
@@ -156,7 +200,7 @@
 }
 
 .admin-section-heading h2 {
-  color: #ffffff;
+  color: var(--admin-heading);
   font-size: 1.1rem;
 }
 
@@ -191,13 +235,13 @@
 }
 
 .admin-metric strong {
-  color: #ffffff;
+  color: var(--admin-heading);
   font-size: 1.65rem;
   line-height: 1.25;
 }
 
 .admin-metric--attention strong {
-  color: #d29922;
+  color: var(--admin-warning);
 }
 
 .admin-recent {
@@ -229,7 +273,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   outline: none;
-  background: #0d1117;
+  background: var(--admin-input-bg);
   color: var(--color-text);
   font: inherit;
   font-size: 0.74rem;
@@ -237,7 +281,7 @@
 
 .admin-search input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--admin-primary-rgb), 0.1);
 }
 
 .admin-table-wrap {
@@ -258,7 +302,7 @@
 .admin-table th {
   padding: 0.65rem 0.75rem;
   border-bottom: 1px solid var(--color-border);
-  background: rgba(22, 27, 34, 0.68);
+  background: var(--admin-th-bg);
   color: var(--color-text-muted);
   font-size: 0.64rem;
   font-weight: 700;
@@ -267,7 +311,7 @@
 
 .admin-table td {
   padding: 0.7rem 0.75rem;
-  border-bottom: 1px solid rgba(48, 54, 61, 0.65);
+  border-bottom: 1px solid var(--admin-row-border);
   color: var(--color-text);
   font-size: 0.71rem;
   white-space: nowrap;
@@ -314,25 +358,25 @@
 }
 
 .admin-status--active {
-  border-color: rgba(63, 185, 80, 0.26);
-  background: rgba(63, 185, 80, 0.07);
+  border-color: rgba(var(--admin-success-rgb), 0.26);
+  background: rgba(var(--admin-success-rgb), 0.07);
   color: var(--color-success);
 }
 
 .admin-status--paused,
 .admin-status--dismissed {
-  border-color: rgba(210, 153, 34, 0.25);
-  background: rgba(210, 153, 34, 0.07);
-  color: #d29922;
+  border-color: rgba(var(--admin-warning-rgb), 0.25);
+  background: rgba(var(--admin-warning-rgb), 0.07);
+  color: var(--admin-warning);
 }
 
 .admin-status--pending {
-  border-color: rgba(210, 153, 34, 0.25);
-  color: #d29922;
+  border-color: rgba(var(--admin-warning-rgb), 0.25);
+  color: var(--admin-warning);
 }
 
 .admin-status--reviewed {
-  border-color: rgba(88, 166, 255, 0.25);
+  border-color: rgba(var(--admin-primary-rgb), 0.25);
   color: var(--color-primary);
 }
 
@@ -348,8 +392,8 @@
 }
 
 .admin-row-action:hover:not(:disabled) {
-  border-color: #ff7b72;
-  color: #ff7b72;
+  border-color: var(--admin-danger);
+  color: var(--admin-danger);
 }
 
 .admin-row-action:disabled {
@@ -367,8 +411,8 @@
 }
 
 .admin-empty--error {
-  border-color: rgba(248, 81, 73, 0.3);
-  color: #ff7b72;
+  border-color: rgba(var(--admin-danger-rgb), 0.3);
+  color: var(--admin-danger);
 }
 
 .admin-feedback {
@@ -379,9 +423,9 @@
 }
 
 .admin-feedback--error {
-  border-color: rgba(248, 81, 73, 0.3);
-  background: rgba(248, 81, 73, 0.08);
-  color: #ff7b72;
+  border-color: rgba(var(--admin-danger-rgb), 0.3);
+  background: rgba(var(--admin-danger-rgb), 0.08);
+  color: var(--admin-danger);
 }
 
 .admin-report-list {
@@ -398,7 +442,7 @@
   padding: 0.85rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: rgba(22, 27, 34, 0.52);
+  background: var(--admin-report-bg);
 }
 
 .admin-report__main {
@@ -452,12 +496,12 @@
 }
 
 .admin-report__actions button:first-child {
-  border-color: rgba(63, 185, 80, 0.28);
+  border-color: rgba(var(--admin-success-rgb), 0.28);
   color: var(--color-success);
 }
 
 .admin-report__actions button:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--admin-hover-bg);
 }
 
 .admin-report__actions button:disabled {
@@ -475,7 +519,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(ellipse at 50% 0, rgba(88, 166, 255, 0.1), transparent 55%),
+    radial-gradient(ellipse at 50% 0, rgba(var(--admin-primary-rgb), 0.1), transparent 55%),
     var(--color-surface);
   text-align: center;
 }
@@ -485,15 +529,15 @@
   height: 50px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(88, 166, 255, 0.2);
+  border: 1px solid rgba(var(--admin-primary-rgb), 0.2);
   border-radius: 14px;
-  background: rgba(88, 166, 255, 0.08);
+  background: rgba(var(--admin-primary-rgb), 0.08);
   color: var(--color-primary);
   font-size: 1.3rem;
 }
 
 .admin-gate h1 {
-  color: #ffffff;
+  color: var(--admin-heading);
   font-size: 1.4rem;
 }
 
